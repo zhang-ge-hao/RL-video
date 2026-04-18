@@ -27,6 +27,85 @@ python main.py
 python main.py --total-steps 500000 --checkpoint-interval 2048 --render-fps 60
 ```
 
+## 打包成 macOS App
+
+项目里已经带了 PyInstaller 的打包配置，可以直接生成一个双击运行的 `.app`。
+
+先安装打包依赖：
+
+```bash
+pip install -r requirements-build.txt
+```
+
+然后执行：
+
+```bash
+./scripts/build_macos_app.sh
+```
+
+构建完成后，应用会出现在：
+
+```bash
+dist/RL Stick Walker.app
+```
+
+如果你的机器上没有可用的 macOS 代码签名证书，这个 `.app` 会是 ad-hoc 临时签名。这样通常还能本机测试，但 Gatekeeper 可能会把它标成 rejected，Finder 里也可能出现禁止符号。
+
+如果你本机有可用签名证书，可以这样重打包并正式本机签名：
+
+```bash
+MACOS_SIGN_IDENTITY="Apple Development: Your Name (...)" ./scripts/build_macos_app.sh
+```
+
+可用证书可以先用下面这条命令查看：
+
+```bash
+security find-identity -v -p codesigning
+```
+
+这个 `.app` 是标准 macOS 前台应用。打包后的 checkpoint 不再写到应用包目录，而是写到：
+
+```bash
+~/Library/Application Support/RL Stick Walker Demo/checkpoints/
+```
+
+这样你把 `.app` 挪到别的目录或者双击启动时，续训和 checkpoint 也不会丢。
+
+现在已经在应用激活后的顶部菜单里加了：
+
+```text
+RL Stick Walker > Open Checkpoint Folder
+```
+
+也可以直接按 `Command+O` 打开 checkpoint 目录。
+
+如果你想改 `.app` 的 logo，把一个 macOS `.icns` 文件放到：
+
+```bash
+assets/app_icon.icns
+```
+
+然后重新执行：
+
+```bash
+./scripts/build_macos_app.sh
+```
+
+新的 `.app` 图标就会带上这个文件；如果这个文件不存在，就继续使用 PyInstaller 的默认图标。
+
+仓库里也带了一个图标生成脚本，会按当前夜景城市风格生成：
+
+```bash
+./.venv/bin/python scripts/generate_app_icon.py
+```
+
+运行后会生成：
+
+```bash
+assets/app_icon.icns
+assets/app_icon_preview.png
+```
+
 ## Checkpoint 行为
 
 - 最新 checkpoint: `checkpoints/latest.pt`

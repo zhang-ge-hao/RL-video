@@ -1,4 +1,5 @@
 numpy>=2.0
 pygame>=2.6
 pymunk>=6.8
+pyobjc-framework-Cocoa>=11.1
 torch>=2.8

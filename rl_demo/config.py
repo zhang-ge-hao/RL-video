@@ -1,5 +1,16 @@
+import sys
 from dataclasses import dataclass
 from pathlib import Path
+
+
+APP_NAME = "RL Stick Walker Demo"
+
+
+def default_checkpoint_dir() -> Path:
+    if getattr(sys, "frozen", False) and sys.platform == "darwin":
+        app_support_dir = Path.home() / "Library" / "Application Support" / APP_NAME
+        return app_support_dir / "checkpoints"
+    return Path("checkpoints")
 
 
 @dataclass(slots=True)
@@ -21,7 +32,7 @@ class DemoConfig:
     episode_length: int = 2400
     checkpoint_interval: int = 4_096
     archive_interval: int = 20_480
-    checkpoint_dir: Path = Path("checkpoints")
+    checkpoint_dir: Path = default_checkpoint_dir()
     latest_checkpoint_name: str = "latest.pt"
 
     @property

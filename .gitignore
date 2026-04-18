@@ -2,3 +2,6 @@
 __pycache__/
 *.pyc
 checkpoints/
+build/
+dist/
+.DS_Store

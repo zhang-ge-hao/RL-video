@@ -11,6 +11,7 @@ from torch import nn
 
 from rl_demo.config import DemoConfig
 from rl_demo.env import StickWalkerEnv
+from rl_demo.macos_integration import activate_macos_app
 from rl_demo.ppo import ActorCritic, RolloutBatch, compute_gae, iter_minibatches
 
 
@@ -183,6 +184,7 @@ class DemoTrainer:
         pygame.init()
         pygame.display.set_caption("RL Stick Walker Demo")
         screen = pygame.display.set_mode((960, 640))
+        activate_macos_app()
         clock = pygame.time.Clock()
 
         try:
